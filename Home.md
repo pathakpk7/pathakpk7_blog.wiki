@@ -105,7 +105,7 @@
 
 The data layer uses **Neon PostgreSQL** configured with both a pooled connection (`DATABASE_URL`) for serverless app execution and a direct compute connection (`DIRECT_URL`) for Prisma migrations and seeding.
 
-### Core Data Models:
+### Complete Prisma Schema:
 
 ```prisma
 datasource db {
@@ -453,7 +453,7 @@ cd pathakpk7_blog
 # 2. Install dependencies
 npm install
 
-# 3. Setup environment variables
+# 3. Setup environment configuration
 cp .env.example .env.local
 
 # 4. Synchronize database schema
@@ -468,24 +468,24 @@ npm run dev
 
 ### Production Deployment (Vercel):
 1. Import repository at [vercel.com/new](https://vercel.com/new).
-2. Add environment variables in **Project Settings -> Environment Variables**.
+2. Configure production environment variables in **Project Settings -> Environment Variables**.
 3. Deploy! Vercel automatically runs `npm run build` (`prisma generate && next build`).
 
 ---
 
 ## 11. Environment Variables Reference
 
-| Variable | Required | Description | Example |
-| :--- | :---: | :--- | :--- |
-| `DATABASE_URL` | **Yes** | Connection-pooled database URL for runtime app queries | `postgresql://user:pass@ep-pooler.neon.tech/neondb?sslmode=require` |
-| `DIRECT_URL` | **Yes** | Direct connection URL for Prisma CLI migrations & seeds | `postgresql://user:pass@ep-direct.neon.tech/neondb?sslmode=require` |
-| `AUTH_SECRET` | **Yes** | 32+ character random string for signing JWT tokens | `openssl rand -base64 32` |
-| `AUTH_URL` | **Yes** | Public canonical URL of your website | `https://thepathak.tech` *(or `http://localhost:3000`)* |
-| `AUTH_TRUST_HOST` | **Yes** | Set to `true` when deployed behind reverse proxies / Vercel | `true` |
-| `AUTH_GOOGLE_ID` | *No* | Google OAuth Client ID | `client-id.apps.googleusercontent.com` |
-| `AUTH_GOOGLE_SECRET` | *No* | Google OAuth Client Secret | `GOCSPX-secret` |
-| `AUTH_GITHUB_ID` | *No* | GitHub OAuth Client ID | `Iv1.xxxxxxxxxxxx` |
-| `AUTH_GITHUB_SECRET`| *No* | GitHub OAuth Client Secret | `github-client-secret` |
+| Variable | Required | Description |
+| :--- | :---: | :--- |
+| `DATABASE_URL` | **Yes** | Connection-pooled PostgreSQL connection URL used for runtime queries |
+| `DIRECT_URL` | **Yes** | Direct PostgreSQL compute URL used by Prisma CLI for migrations & schema push |
+| `AUTH_SECRET` | **Yes** | Random 32+ character secret string used by Auth.js to encrypt session JWT tokens |
+| `AUTH_URL` | **Yes** | Base canonical URL of the deployed application (or localhost for local development) |
+| `AUTH_TRUST_HOST` | **Yes** | Boolean flag (`true`) allowing Auth.js to trust incoming host headers behind proxies/Vercel |
+| `AUTH_GOOGLE_ID` | *No* | Client ID for Google OAuth social authentication |
+| `AUTH_GOOGLE_SECRET` | *No* | Client Secret for Google OAuth social authentication |
+| `AUTH_GITHUB_ID` | *No* | Client ID for GitHub OAuth social authentication |
+| `AUTH_GITHUB_SECRET`| *No* | Client Secret for GitHub OAuth social authentication |
 
 ---
 
